@@ -6,6 +6,8 @@ An Arabic family "spy" party game that runs in the browser. Everyone sees the se
 
 **Play now:** https://eyad-tools.github.io/ahzar-alsalfa/
 
+<p align="center"><img src="docs/screenshot-home.png" alt="Home screen" width="320"></p>
+
 ## Features
 
 - Works offline once loaded, installable as an app (PWA: Add to Home Screen)
