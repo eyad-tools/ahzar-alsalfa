@@ -1,0 +1,22 @@
+name: unpack-assets
+on:
+  push:
+    paths:
+      - 'bin*.b64'
+permissions:
+  contents: write
+jobs:
+  unpack:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - name: Unpack binary assets
+        run: |
+          for f in bin*.b64; do base64 -d "$f" | tar xzf - ; git rm -q "$f"; done
+      - name: Commit
+        run: |
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git add -A
+          git commit -m "Add binary assets (fonts, icons)" || exit 0
+          git push
